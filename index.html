@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Collective — Seasonal Collection</title>
+  <meta name="description" content="Sports Collective — متاجر أونلاين لملابس الرياضة بتصميمات محدودة. اكتشف التيشيرتات، الهوديز، والبناطيل بأقمشة أداء عالي." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page" id="page">
+    <header>
+      <div style="display:flex;gap:20px;align-items:center">
+        <div class="logo">
+          <img src="images/logo.png" alt="Sports Collective Logo" id="brandLogo" loading="lazy">
+          <div style="display:flex;flex-direction:column;">
+            <div class="brand">Sports Collective</div>
+            <div style="font-size:12px;color:#6b7280">Seasonal drops — Official Collection</div>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">الرئيسية</a>
+        <a href="#shop">المتجر</a>
+        <a href="#about">من نحن</a>
+        <a class="cta-small" href="#contact">تواصل</a>
+        <div style="width:12px"></div>
+        <div class="cart" title="Cart">
+          <button class="btn-ghost" id="openCart" aria-haspopup="dialog" aria-controls="cartModal"><i class="fa fa-shopping-cart" aria-hidden="true"></i> سلة</button>
+          <div class="count" id="cartCount" aria-live="polite">0</div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-label="Hero">
+        <div class="hero-left">
+          <h1>Refined Athletic <span class="accent">Essentials</span></h1>
+          <p>Thoughtfully engineered silhouettes, performance fabrics and refined detailing. Limited-edition runs designed for everyday training and elevated casual wear.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="shopNow">تصفح المتجر</button>
+            <button class="btn-ghost" id="viewLookbook">عرض المجموعات</button>
+          </div>
+
+          <div class="controls" aria-hidden="false">
+            <select id="filter" class="filter" aria-label="فلتر المنتجات">
+              <option value="all">الكل</option>
+              <option value="tees">تيشيرتات</option>
+              <option value="hoodies">هوديز</option>
+              <option value="pants">بناطيل</option>
+            </select>
+
+            <div style="margin-left:auto;color:#6b7280;font-size:13px">Limited runs • Quality-first</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="mock" id="heroMock" role="button" tabindex="0" aria-label="عرض المنتج">
+            <img src="images/t3.jpg" alt="Featured product" loading="lazy">
+          </div>
+          <div style="display:flex;gap:10px">
+            <div style="flex:1;background:#fff;border-radius:12px;padding:10px;border:1px solid rgba(11,11,11,0.04);font-size:13px;color:#6b7280">Small-batch production</div>
+            <div style="width:120px;background:#fff;border-radius:12px;padding:10px;border:1px solid rgba(11,11,11,0.04);text-align:center;font-weight:700">Free shipping on orders over $100</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop" aria-label="featured products">
+        <div class="products" id="productGrid" aria-live="polite">
+          <!-- products will be rendered here by JS -->
+        </div>
+      </section>
+
+      <section id="about" style="margin-top:28px">
+        <h3 style="font-weight:700">About Sports Collective</h3>
+        <p style="color:#6b7280;max-width:70ch;margin-top:8px">
+          Sports Collective is a small-batch apparel label focused on functional design and refined aesthetics. Products combine performance materials with minimalist detailing to suit both training and urban lifestyles. We source materials responsibly and prioritize fit, durability and simplicity.
+        </p>
+        <p style="color:#6b7280;max-width:70ch;margin-top:8px;font-size:13px">
+          Note: Images and product visuals shown are for presentation purposes. Replace with licensed photography and finalize product specifications prior to commercial launch.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div style="color:#6b7280">© <span id="year">2025</span> Sports Collective — All rights reserved</div>
+      <div class="socials">
+        <a href="#" aria-label="twitter">Twitter</a>
+        <a href="#" aria-label="facebook">Facebook</a>
+        <a href="#" aria-label="instagram">Instagram</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX (Image preview) -->
+  <div class="modal" id="lightbox" aria-hidden="true" role="dialog" aria-label="معاينة الصورة">
+    <div class="box" role="document">
+      <img id="lightboxImg" src="" alt="preview">
+    </div>
+    <div class="close" id="closeLight" role="button" aria-label="إغلاق المعاينة">✕</div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="modal" id="cartModal" aria-hidden="true" role="dialog" aria-label="سلة التسوق">
+    <div class="box" style="max-width:480px;padding:20px;position:relative">
+      <h3 id="cartTitle">سلة التسوق</h3>
+      <div id="cartBody" style="margin-top:8px;color:#6b7280">السلة فارغة.</div>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn-ghost" id="closeCartBtn">إغلاق</button>
+        <button class="btn-primary" id="checkoutBtn">الدفع</button>
+      </div>
+    </div>
+    <div class="close" id="closeCart" role="button" aria-label="إغلاق السلة">✕</div>
+  </div>
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>
